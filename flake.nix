@@ -17,9 +17,17 @@
         pname = "gruvbox-material-gtk";
         version = "unstable";
 
-        src = ./.;
+        src = self;
+
+        # Fixed-output: the store path depends only on this hash, so nixpkgs
+        # updates never trigger a rebuild. If themes/ or icons/ change, set it
+        # to pkgs.lib.fakeHash, build, and paste the hash nix reports.
+        outputHashMode = "recursive";
+        outputHash = "sha256-ddZHZYBbLlWb+PeVjsMODYDbv0aCAs2lRnCX+kakwmM=";
 
         dontBuild = true;
+        # Nothing to fix up, and the broken-symlink check takes minutes on 40k icon links.
+        dontFixup = true;
 
         installPhase = ''
           runHook preInstall
